@@ -1,3 +1,5 @@
+(IN PROGRESS)
+
 # Focus
 When opening an [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/), we should move the focus to either the first link or the close button.
 
