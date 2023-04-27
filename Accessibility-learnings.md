@@ -7,17 +7,21 @@ Handling focus on React:
 We you want to handle focus on a component but the component doesn’t have all the necessary information to decide when to actually focus (only it’s parent knows). This brings a problem: how can we pass a reference of the component we want to handle the focus to it’s parent (the one that will decide when this action should happen)?
 
 The solution for that is using references. On your children component (in our case, the CartSidebar) you need to identify the component we want to focus (in our case, the CloseButton) and add a reference prop to it:
-```<CloseSidebarButton type='button' ref={closeSidebarButtonRef}>
+```
+<CloseSidebarButton type='button' ref={closeSidebarButtonRef}>
        <FiX size={26} color="#00DD06" />
-</CloseSidebarButton>```
+</CloseSidebarButton>
+```
 
 To create the reference to be used on the component that will receive focus (CloseSidebarButton), we used the React.forwardRef. It should receive the props (so it can display everything inside the component) and the reference itself):
 
-```const CloseSidebarButton = React.forwardRef<Ref, Props>((props, ref) => (
+```
+const CloseSidebarButton = React.forwardRef<Ref, Props>((props, ref) => (
     <CloseButton ref={ref} aria-label="Close cart" onClick={closeCartSidebar}>
       {props.children}
     </CloseButton>
-  ));```
+  ));
+```
 
 
 DRAFT:
