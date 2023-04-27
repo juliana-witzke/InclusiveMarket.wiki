@@ -4,7 +4,7 @@
 When opening an [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/), we should move the focus to either the first link or the close button.
 
 Handling focus on React:
-We you want to handle focus on a component but the component doesn’t have all the necessary information to decide when to actually focus (only it’s parent knows). This brings a problem: how can we pass a reference of the component we want to handle the focus to it’s parent (the one that will decide when this action should happen)?
+We you want to handle focus on a component (the CloseButton) but the component (CartSidebar) doesn’t have all the necessary information to decide when to actually focus (only it’s parent knows). This brings a problem: how can we pass a reference of the component we want to handle the focus to it’s parent (the one that will decide when this action should happen)?
 
 The solution for that is using references. On your children component (in our case, the CartSidebar) you need to identify the component we want to focus (in our case, the CloseButton) and add a reference prop to it:
 ```
